@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>WebGPU Cloth Simulation (PBD)</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <label>
+      <input type="checkbox" id="gravityCheckbox" />
+      Включить гравитацию
+    </label>
+  </div>
+  <canvas id="gpuCanvas"></canvas>
+  <div id="errorBox" class="hidden">
+  </div>
+  <script>
+    window.addEventListener('error', (e) => {
+      const box = document.getElementById('errorBox');
+      box.textContent = 'JS error: ' + e.message + ' (' + e.filename + ':' + e.lineno + ')';
+      box.classList.remove('hidden');
+    });
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
